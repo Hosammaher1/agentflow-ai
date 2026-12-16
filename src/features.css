@@ -1,0 +1,307 @@
+input,
+textarea,
+select {
+  border-color: #747481;
+}
+dialog.right[open] {
+  max-width: 100vw;
+}
+article .stack > button {
+  white-space: normal;
+}
+button.primary:hover:not(:disabled) {
+  background: #6d28d9;
+}
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .item span.truncate {
+    min-width: 0;
+  }
+}
+p,
+small,
+time {
+  color: #b1b1bb;
+}
+article,
+dialog {
+  overflow-wrap: anywhere;
+}
+article > * + *,
+dialog > * + * {
+  margin-top: 24px;
+}
+.stack,
+.tools,
+.action,
+.item,
+i,
+.primary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+.grow {
+  flex: 1;
+}
+.tools {
+  flex-wrap: wrap;
+}
+.tools input {
+  flex: 1;
+}
+input,
+textarea,
+select,
+.stack,
+.panel,
+.item,
+.stack > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.panel {
+  padding: 22px;
+  border-color: #303034;
+  background: #161619;
+}
+.cards,
+.stats,
+.split,
+.duo {
+  display: grid;
+  gap: 18px;
+}
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+}
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stats .row {
+  color: #c4c4ce;
+  font-size: 13px;
+}
+.stats svg,
+.action {
+  color: #c4b5fd;
+}
+.stats strong {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-top: 12px;
+}
+.split {
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+}
+.duo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+.item {
+  padding: 12px 0;
+  border-bottom: 1px solid #303034;
+}
+.item:last-child {
+  border: 0;
+}
+.item small,
+.action svg:last-child {
+  margin-left: auto;
+}
+.stack .item {
+  padding: 6px 0 12px;
+}
+.primary {
+  display: inline-flex;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+i {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex: none;
+}
+.research {
+  background: #112e40;
+  color: #7dd3fc;
+}
+.marketing {
+  background: #332559;
+  color: #c4b5fd;
+}
+.operations {
+  background: #12342e;
+  color: #5eead4;
+}
+a:hover {
+  color: #ddd6fe;
+}
+a.panel:hover {
+  border-color: #8b5cf6;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: #28282e;
+  padding: 4px 10px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.badge:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.completed,
+.approved {
+  color: #86efac;
+  background: #103225;
+}
+.running,
+.queued {
+  color: #c4b5fd;
+  background: #302250;
+}
+.pending,
+.awaiting_approval {
+  color: #fcd34d;
+  background: #392b14;
+}
+.failed,
+.rejected,
+[role="alert"] {
+  color: #fda4af;
+  background: #391a23;
+}
+[role="alert"] {
+  padding: 12px;
+  border-radius: 8px;
+}
+@media (max-width: 1120px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split,
+  .duo {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .stats,
+  .split,
+  .duo {
+    gap: 12px;
+  }
+  .panel {
+    padding: 15px;
+  }
+  .stats svg {
+    display: none;
+  }
+  .stats .row {
+    font-size: 12px;
+  }
+  .tools > * {
+    width: 100%;
+  }
+  .tools input {
+    flex: auto;
+  }
+  .item {
+    gap: 8px;
+  }
+  .badge {
+    font-size: 11px;
+  }
+}
+.review {
+  background: #202024;
+  border: 1px solid #46464f;
+  padding: 18px;
+  border-radius: 10px;
+}
+.review h2 {
+  margin-bottom: 6px;
+}
+dt {
+  color: #bbb;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.events li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  padding: 13px 0;
+}
+.events svg {
+  color: #c4b5fd;
+  flex: none;
+}
+.events li + li:before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -10px;
+  height: 20px;
+  width: 1px;
+  background: #56535f;
+}
+.events time {
+  font: 12px monospace;
+  margin-left: auto;
+}
+.running:before,
+.queued:before {
+  animation: pulse 1.25s infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+table {
+  width: 100%;
+  min-width: 790px;
+  text-align: left;
+}
+th,
+td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #34343b;
+  max-width: 340px;
+}
+th {
+  color: #b1b1bb;
+  font-weight: 500;
+}
+td button {
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: #ddd6fe;
+  overflow-wrap: anywhere;
+}
+tbody tr:hover {
+  background: #222227;
+}

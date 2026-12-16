@@ -3,6 +3,8 @@ import { engine } from "./engine";
 import { session } from "../store/session";
 import { failure } from "./fixtures";
 import { research } from "./research";
+import { sampleHistory } from "../test/sampleHistory";
+import { metrics } from "../domain/model";
 test("R01 handles overlapping and unrelated keywords", () => {
   expect(research("Compare market growth in Europe and Asia").result).toContain(
     "sample inquiries",
@@ -34,6 +36,38 @@ beforeEach(() => {
 afterEach(() => {
   x.dispose();
   vi.useRealTimers();
+});
+test("QA02 fresh workspace and migration preserve only operator activity", () => {
+  expect(metrics(x.read(), Date.now())).toMatchObject({
+    total: 0,
+    rate: 0,
+    pending: 0,
+    enabled: 3,
+  });
+  x.edit({ name: "Analyst", description: "My agent", kind: "research" });
+  x.start("research", "Research solar energy");
+  x.start("marketing", "Review a draft");
+  vi.runAllTimers();
+  const local = x.read();
+  x.save({
+    ...local,
+    runs: [...local.runs, ...sampleHistory(Date.now()).runs],
+  });
+  reload();
+  expect(x.read()).toEqual(local);
+  expect(metrics(x.read(), Date.now())).toMatchObject({
+    total: 2,
+    rate: 100,
+    pending: 1,
+    enabled: 4,
+  });
+  reload();
+  expect(x.read()).toEqual(local);
+  x.reset();
+  reload();
+  expect(x.read().agents).toHaveLength(3);
+  expect(x.read().runs).toEqual([]);
+  expect(x.read().approvals).toEqual([]);
 });
 test("U02 U03 guard inputs and complete research", () => {
   x.toggle("research");
@@ -91,7 +125,8 @@ test("U07 U10 U11 cancellation, interrupted run and reset clear timers", () => {
   x.start("operations", "new");
   x.reset();
   expect(vi.getTimerCount()).toBe(0);
-  expect(x.read().runs).toHaveLength(42);
+  expect(x.read().runs).toHaveLength(0);
+  expect(x.read().approvals).toHaveLength(0);
 });
 test.each([
   ["Analyze competitors to Notion", /competitor/i],

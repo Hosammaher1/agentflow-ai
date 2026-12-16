@@ -41,6 +41,12 @@ export function session(
   try {
     const raw = storage.getItem(key);
     data = raw === null ? seed(now()) : schema.parse(JSON.parse(raw));
+    // Old workspaces included numbered sample runs. Operator runs use UUIDs.
+    const legacy = new Set(
+      data.runs.filter((r) => /^sample-\d+$/.test(r.id)).map((r) => r.id),
+    );
+    data.runs = data.runs.filter((r) => !legacy.has(r.id));
+    data.approvals = data.approvals.filter((a) => !legacy.has(a.runId));
     data.runs = data.runs.map((r) => {
       if (r.status !== "queued" && r.status !== "running") return r;
       const error = "Run interrupted by reload. Retry to start again.";
@@ -51,7 +57,8 @@ export function session(
       };
     });
   } catch {
-    notice = "Saved demo could not be loaded. Sample data restored.";
+    notice =
+      "Saved demo could not be loaded. Default agents restored with empty history.";
     data = seed(now());
   }
   const store = createStore(() => ({ data, notice }));

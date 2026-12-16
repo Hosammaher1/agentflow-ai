@@ -83,7 +83,8 @@ export function Agents() {
               <h2>{a.name}</h2>
               <p className="grow">{a.description}</p>
               <p>
-                {history.length} runs · {a.kind}
+                {history.length} {history.length === 1 ? "run" : "runs"} ·{" "}
+                {a.kind}
               </p>
               <div className="row">
                 <button

@@ -1,0 +1,43 @@
+name: Chromium QA
+on:
+  push:
+    paths:
+      - "src/**"
+      - "e2e/**"
+      - "package*.json"
+      - "*.config.*"
+      - "index.html"
+      - ".github/workflows/qa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            e2e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chromium-evidence
+          path: |
+            docs/evidence/*.png
+            test-results/**/error-context.md
+          retention-days: 1

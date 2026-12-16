@@ -14,7 +14,7 @@ export function App() {
           onClick={() => {
             if (
               window.confirm(
-                "Reset all agents, runs and approvals to sample data?",
+                "Restore the three default agents and clear all local runs and approvals?",
               )
             ) {
               demo.reset();

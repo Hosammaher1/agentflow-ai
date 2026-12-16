@@ -1,3 +1,18 @@
+@media (max-width: 600px) {
+  .tools select,
+  .tools input {
+    min-height: 44px;
+  }
+}
+.item small {
+  white-space: nowrap;
+}
+.stack h2,
+.stack p,
+.stack button,
+.item {
+  overflow-wrap: anywhere;
+}
 input,
 textarea,
 select {

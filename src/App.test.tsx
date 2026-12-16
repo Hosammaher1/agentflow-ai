@@ -117,6 +117,12 @@ test("I03 I05 approval across routes and error recovery", () => {
   }
 });
 test("I04 filters records and opens timeline", async () => {
+  vi.useFakeTimers();
+  demo.reset();
+  demo.start("research", "Simulate a tool timeout");
+  demo.start("operations", "Review tickets");
+  vi.runAllTimers();
+  vi.useRealTimers();
   render(
     <MemoryRouter initialEntries={["/history"]}>
       <App />
@@ -134,8 +140,10 @@ test("I04 filters records and opens timeline", async () => {
     screen.getAllByRole("button", { name: "Simulate a tool timeout" })[0],
   );
   expect(
-    within(screen.getByRole("dialog")).getByText("Source timed out"),
-  ).toBeTruthy();
+    within(screen.getByRole("dialog")).getByRole("alert").textContent,
+  ).toMatch(/timed out/);
+  cleanup();
+  demo.reset();
 });
 test("I02 blank task validation and duplicate prevention", async () => {
   render(

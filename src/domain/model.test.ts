@@ -1,7 +1,7 @@
 import { test, expect } from "vitest";
 import { allowed, active } from "./transitions";
 import { statuses, metrics, schema } from "./model";
-import { seed } from "../simulation/fixtures";
+import { sampleHistory } from "../test/sampleHistory";
 const now = new Date(2026, 5, 15, 14).getTime();
 test("U01 valid edges and terminal immutability", () => {
   expect(allowed("queued", "running")).toBe(true);
@@ -11,7 +11,7 @@ test("U01 valid edges and terminal immutability", () => {
     for (const t of statuses) expect(allowed(s, t)).toBe(false);
 });
 test("U12 local grouping and zero denominator", () => {
-  const d = schema.parse(seed(now));
+  const d = schema.parse(sampleHistory(now));
   expect(metrics(d, now).days.map((x) => x.runs)).toEqual([
     7, 9, 5, 8, 4, 6, 3,
   ]);
@@ -25,7 +25,7 @@ test("U12 local grouping and zero denominator", () => {
 });
 test("U12 samples stay within local day at midnight", () => {
   const midnight = new Date(2026, 2, 9, 0, 0, 0).getTime();
-  expect(metrics(seed(midnight), midnight).days.map((d) => d.runs)).toEqual([
-    7, 9, 5, 8, 4, 6, 3,
-  ]);
+  expect(
+    metrics(sampleHistory(midnight), midnight).days.map((d) => d.runs),
+  ).toEqual([7, 9, 5, 8, 4, 6, 3]);
 });

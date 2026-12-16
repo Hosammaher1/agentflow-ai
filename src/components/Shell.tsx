@@ -75,7 +75,7 @@ export function Shell({
         {pages.map(([url, title, Icon]) => (
           <NavLink
             key={url}
-            to={url}
+            to={title === "Playground" && current === title ? pathname : url}
             className={current === title ? "selected" : ""}
             onClick={() => set(false)}
           >

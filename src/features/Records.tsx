@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { statuses } from "../domain/model";
 import { useDemo } from "../store/demo";
 import { Modal } from "../components/Shell";
+import { EmptyState } from "../components/EmptyState";
 import { Decision, Timeline } from "./Playground";
 export function Approvals() {
   const { data } = useDemo();
@@ -57,6 +58,15 @@ export function History() {
     update(p, { replace: true });
   }
   const selected = data.runs.find((r) => r.id === params.get("run"));
+  if (!data.runs.length)
+    return (
+      <>
+        <h1>History</h1>
+        <section className="panel">
+          <EmptyState view="history" />
+        </section>
+      </>
+    );
   const name = (id: string) => data.agents.find((a) => a.id === id)!.name;
   const shown = data.runs.filter(
     (r) =>

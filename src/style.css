@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./features.css";
 :root {
+  scroll-padding-top: 80px;
   --bg: #09090b;
   --sf: #18181b;
   --tx: #f4f4f5;

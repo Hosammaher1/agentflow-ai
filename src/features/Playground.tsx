@@ -106,9 +106,7 @@ export function Playground() {
 function Composer({ id }: { id: string }) {
   const { data } = useDemo();
   const agent = data.agents.find((a) => a.id === id)!;
-  const run = data.runs.find(
-    (r) => r.agentId === id && !r.id.startsWith("sample-"),
-  );
+  const run = data.runs.find((r) => r.agentId === id);
   const busy = run && active(run.status);
   const [prompt, set] = useState(""),
     [error, warn] = useState("");

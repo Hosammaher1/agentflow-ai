@@ -29,7 +29,7 @@ test("E01 E05 reload, approve once and inspect history and metrics", async ({
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Overview" }).click();
   await expect(page.getByRole("link", { name: /Total runs/ })).toContainText(
-    "43",
+    "1",
   );
 });
 test("E02 reject without execution", async ({ page }) => {
@@ -68,6 +68,7 @@ test("E06 cancel and advance beyond completion", async ({ page }) => {
   await expect(page.getByRole("row").nth(1)).toContainText("cancelled");
 });
 test("M01 M03 M04 portfolio evidence", async ({ page }) => {
+  test.setTimeout(120000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (msg) => {
@@ -78,6 +79,19 @@ test("M01 M03 M04 portfolio evidence", async ({ page }) => {
   });
   for (const width of [1440, 768, 390]) {
     await page.setViewportSize({ width, height: 960 });
+    await page.goto("/");
+    await page.evaluate(() => localStorage.removeItem("agentflow.demo.v1"));
+    await page.reload();
+    await expect(
+      page.getByText("No activity in the last 7 days"),
+    ).toBeVisible();
+    await expect(page.getByText("No recent runs yet")).toBeVisible();
+    await page.screenshot({
+      path: "docs/evidence/first-launch-" + width + ".png",
+      fullPage: true,
+    });
+    await launch(page, "research");
+    await expect(page.getByRole("status")).toHaveText("completed");
     await page.goto("/");
     for (const route of [
       "overview",

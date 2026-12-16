@@ -1,3 +1,7 @@
+# R01 research update · 2026-12-17
+
+npm.cmd run lint, typecheck, test (23/23 across 4 files) and build exited 0. Vite returned HTTP 200 for the new research module. The sandbox Playwright command exited 1 before executing tests (spawn EPERM). Browser verification of R01 remains pending.
+
 # Release checks · 2026-12-17
 
 [Hosammaher1/agentflow-ai](https://github.com/Hosammaher1/agentflow-ai) is public on main. Application commit 81f004a, portfolio commit d09e6cc.

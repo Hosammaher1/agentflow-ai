@@ -69,7 +69,7 @@ export function Timeline({ run }: { run: Run }) {
       {run.result && (
         <section className="review">
           <h2>Result · Demo fixture</h2>
-          {run.result}
+          <div className="whitespace-pre-line">{run.result}</div>
         </section>
       )}
       {run.error && <p role="alert">{run.error}</p>}
@@ -165,7 +165,7 @@ function Composer({ id }: { id: string }) {
           </>
         )}
         <small>
-          Demo mode uses fixed sample results. Tasks are saved in this browser.
+          Demo mode uses sample data. Tasks are saved in this browser.
         </small>
       </form>
       <section className="panel stack">

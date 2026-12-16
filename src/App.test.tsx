@@ -42,6 +42,40 @@ afterEach(cleanup);
 import { vi } from "vitest";
 import { act } from "@testing-library/react";
 import { demo } from "./store/demo";
+test("R01 custom pricing research keeps its demo findings in History", () => {
+  vi.useFakeTimers();
+  const prompt = "Compare prices for Notion and Asana";
+  try {
+    demo.reset();
+    render(
+      <MemoryRouter initialEntries={["/playground/research"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    fireEvent.change(screen.getByLabelText("Task"), {
+      target: { value: prompt },
+    });
+    fireEvent.click(screen.getByText("Run task"));
+    act(() => vi.runAllTimers());
+    expect(screen.getByText(/Checking sample prices/)).toBeTruthy();
+    const result = screen.getByText(
+      /Demo data · Pricing comparison/,
+    ).textContent;
+    expect(result).toContain(prompt);
+    expect(result).toContain("setup fee");
+    fireEvent.click(screen.getByRole("link", { name: "History" }));
+    fireEvent.click(screen.getByRole("button", { name: prompt }));
+    expect(
+      within(screen.getByRole("dialog")).getByText(
+        /Demo data · Pricing comparison/,
+      ).textContent,
+    ).toBe(result);
+  } finally {
+    cleanup();
+    demo.reset();
+    vi.useRealTimers();
+  }
+});
 test("I03 I05 approval across routes and error recovery", () => {
   vi.useFakeTimers();
   try {

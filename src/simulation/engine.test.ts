@@ -2,6 +2,24 @@ import { beforeEach, afterEach, vi, test, expect } from "vitest";
 import { engine } from "./engine";
 import { session } from "../store/session";
 import { failure } from "./fixtures";
+import { research } from "./research";
+test("R01 handles overlapping and unrelated keywords", () => {
+  expect(research("Compare market growth in Europe and Asia").result).toContain(
+    "sample inquiries",
+  );
+  expect(research("Competitor pricing for team plans").result).toContain(
+    "setup fee",
+  );
+  expect(research("Compare community garden plans").result).toContain(
+    "sample notes",
+  );
+  expect(
+    research("Compare onboarding trends across SaaS teams").result,
+  ).toContain("guided setup");
+  expect(
+    research("Market research for bicycles").result.split("\n\n")[1],
+  ).not.toEqual(research("Market research for coffee").result.split("\n\n")[1]);
+});
 let x: ReturnType<typeof engine>;
 const latest = () => x.read().runs[0];
 const reload = () => {
@@ -74,6 +92,31 @@ test("U07 U10 U11 cancellation, interrupted run and reset clear timers", () => {
   x.reset();
   expect(vi.getTimerCount()).toBe(0);
   expect(x.read().runs).toHaveLength(42);
+});
+test.each([
+  ["Analyze competitors to Notion", /competitor/i],
+  ["Market research for solar panels", /market/i],
+  ["Compare PRICING across rival CRM plans", /pric/i],
+  ["Research community gardens", /research/i],
+] as const)("R01 aligns tool events and results for %s", (prompt, expected) => {
+  x.start("research", prompt);
+  vi.runAllTimers();
+  const run = latest();
+  expect(run.status).toBe("completed");
+  const tools = run.events.filter((e) => e.type.startsWith("tool_"));
+  expect(tools).toHaveLength(2);
+  for (const tool of tools) expect(tool.label).toMatch(expected);
+  expect(run.result).toMatch(/demo data/i);
+  expect(run.result).toContain(prompt);
+  expect(run.result).not.toMatch(/guided setup/i);
+  reload();
+  expect(latest()).toEqual(run);
+  x.start("research", prompt);
+  vi.runAllTimers();
+  expect(latest().result).toBe(run.result);
+  expect(latest().events.map((e) => e.label)).toEqual(
+    run.events.map((e) => e.label),
+  );
 });
 test("U08 retry links new successful run", () => {
   x.start("research", failure);

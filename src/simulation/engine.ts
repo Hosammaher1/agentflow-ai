@@ -1,7 +1,7 @@
 import { session, record } from "../store/session";
 import { active } from "../domain/transitions";
 import type { Run, Approval } from "../domain/model";
-import { failure, results, seed } from "./fixtures";
+import { failure, response, seed } from "./fixtures";
 export function engine(
   state: ReturnType<typeof session>,
   now = Date.now,
@@ -81,24 +81,21 @@ export function engine(
     }
     if (r.status !== "running") return;
     const last = r.events.at(-1)?.type;
+    const sample =
+      r.scenario === "failure" ? undefined : response(r.scenario, r.prompt);
     if (last === "started") {
       replace(
         record(
           r,
           t,
           "tool_started",
-          {
-            research: "Search · Reading market reports",
-            marketing: "Composer · Drafting campaign email",
-            operations: "Tickets · Grouping support cases",
-            failure: "Connector · Reading sample data",
-          }[r.scenario],
+          sample?.started ?? "Connector · Reading sample data",
         ),
       );
       later(id, 1250);
       return;
     }
-    if (r.scenario === "failure") {
+    if (!sample) {
       const error =
         "The sample connector timed out. Retry with the restored connection.";
       replace({ ...record(r, t, "failed", error, "failed"), error });
@@ -138,15 +135,10 @@ export function engine(
       later(id, 950);
       return;
     }
-    const done = record(
-      r,
-      t,
-      "tool_completed",
-      sent ? "Mail · Delivery simulated" : "Analysis ready",
-    );
+    const done = record(r, t, "tool_completed", sample.finished);
     replace({
       ...record(done, t, "completed", "Run completed", "completed"),
-      result: results[r.scenario],
+      result: sample.result,
     });
   }
   function resolve(id: string, status: "approved" | "rejected" | "cancelled") {

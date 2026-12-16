@@ -1,17 +1,27 @@
 import { kinds, type Data, type Run, type Agent } from "../domain/model";
+import { research } from "./research";
 export const tasks = {
   marketing: "Draft a campaign email and request approval",
   research: "Compare onboarding trends across SaaS teams",
   operations: "Review the weekly support backlog",
 };
 export const failure = "Simulate a tool timeout";
-export const results = {
-  research:
-    "Teams with guided setup activated in 2 days versus 5 days for self-service teams. Test a guided checklist next.",
-  marketing: "Campaign email sent in simulation. No email left this browser.",
-  operations:
-    "12 open tickets grouped into 3 queues. Prioritize the 4 billing cases due today.",
+const samples = {
+  marketing: {
+    started: "Composer · Drafting campaign email",
+    finished: "Mail · Delivery simulated",
+    result: "Campaign email sent in simulation. No email left this browser.",
+  },
+  operations: {
+    started: "Tickets · Grouping support cases",
+    finished: "Analysis ready",
+    result:
+      "12 open tickets grouped into 3 queues. Prioritize the 4 billing cases due today.",
+  },
 };
+export function response(scenario: Agent["kind"], prompt: string) {
+  return scenario === "research" ? research(prompt) : samples[scenario];
+}
 export function seed(now: number): Data {
   const agents: Agent[] = kinds.map((kind, i) => ({
     kind,
@@ -55,20 +65,22 @@ export function seed(now: number): Data {
               "Audit the response queue",
               "Prepare a support handoff",
             ];
+      const prompt = failed
+        ? failure
+        : topics[(offset + Math.floor(i / 2)) % topics.length];
+      const sample = response(kind, prompt);
       runs.push({
         id,
         agentId: kind,
         scenario: failed ? "failure" : kind,
-        prompt: failed
-          ? failure
-          : topics[(offset + Math.floor(i / 2)) % topics.length],
+        prompt,
         status,
         createdAt: start,
         updatedAt: end,
         finishedAt: end,
         ...(failed
           ? { error: "Data source timed out." }
-          : { result: results[kind] }),
+          : { result: sample.result }),
         events: [
           { id: "q", timestamp: start, type: "queued", label: "Task queued" },
           {
@@ -81,13 +93,13 @@ export function seed(now: number): Data {
             id: "t",
             timestamp: Math.min(end, start + 800),
             type: "tool_started",
-            label: "Reading sample records",
+            label: failed ? "Reading sample records" : sample.started,
           },
           {
             id: "e",
             timestamp: end,
             type: status,
-            label: failed ? "Source timed out" : "Analysis complete",
+            label: failed ? "Source timed out" : sample.finished,
           },
         ],
       });

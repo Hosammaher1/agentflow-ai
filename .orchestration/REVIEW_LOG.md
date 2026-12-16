@@ -1,3 +1,7 @@
+# R01 research review
+
+Reviewed Antigravity's pure response selector. Narrowed broad comparison and plan keywords, retained the onboarding example, and replaced software-specific defaults with labeled synthetic findings. Added mixed-intent, same-category, repeatability, persistence and Playground-to-History regressions. No network clients or extra dependencies.
+
 # Release review · 2026-12-17
 
 [Hosammaher1/agentflow-ai](https://github.com/Hosammaher1/agentflow-ai) · public main · implementation 81f004a

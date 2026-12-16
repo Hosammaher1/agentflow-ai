@@ -31,8 +31,10 @@ Open the URL printed by Vite. No environment variables are required.
 
 1. Select **Run an agent** from Overview. Choose the campaign suggestion and press **Run task**.
 2. Inspect the timeline, recipient, subject and message. Reload while pending or switch to Approvals. Approve to simulate delivery, then inspect the result in History. Repeat and reject to compare the two paths.
-3. Open Research Agent through Agents. Run the timeout suggestion and retry. The failed attempt stays in History. A custom task uses the selected agent's fixed scenario.
+3. Open Research Agent through Agents. Try “Analyze competitors to Notion”, “Market research for bicycles”, “Compare CRM pricing” or “Research community gardens”. Then run the timeout suggestion and retry. The failed attempt stays in History.
 4. Cancel during execution or reload while running. Reload marks interrupted tasks failed and preserves pending decisions.
+
+Research uses English keyword rules and repeatable mock data. Pricing takes priority over competitors and market research. The onboarding suggestion has its own example. Other topics receive a general research summary. Figures illustrate a workflow and do not represent live findings or vendor quotes.
 
 ## Engineering
 

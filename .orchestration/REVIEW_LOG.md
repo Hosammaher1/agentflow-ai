@@ -1,4 +1,8 @@
-# QA02 · Browser and release review
+# RELEASE01 · Production review
+
+Confirmed the feature tip was a direct descendant of main and used a fast-forward without rewriting history. The Vercel configuration uses Vite, npm run build, dist and a catch-all index.html rewrite. The upload exclusion list covers local caches, orchestration files, credentials and reports. The optional Chromium target accepts AgentFlow Vercel HTTPS origins and retains same-origin network checks. No credentials are needed in CI.
+
+## QA02 · Browser and release review
 
 Final 1201813 · All 15 Chromium cases passed. Reviewed the last seven changed screenshots and confirmed the remaining eleven matched the reviewed files byte for byte. Verified all 18 portfolio PNG hashes against the CI artifact. The additional 390px case exercised a 1,000-character task, each status option, approval from History and a single delivery event. Axe also scanned create, navigation and run details dialogs. No blocking defects found. Tracked paths and common secret patterns checked. Browser state, logs and reports remain outside Git.
 

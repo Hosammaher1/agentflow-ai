@@ -1,6 +1,8 @@
 # AgentFlow AI — persistent progress ledger
 
-RELEASE01 IN_PROGRESS · Codex fast-forwarded main to 10a88e7 and pushed it. Checking main CI and Vercel Hobby access before deployment. The existing Vite configuration builds dist and rewrites SPA routes to index.html.
+RELEASE01 BLOCKED · 2026-12-17 · Codex fast-forwarded [main](https://github.com/Hosammaher1/agentflow-ai/tree/main) to 10a88e7 and pushed it. Added optional public URL checks in playwright.config.ts, e2e/flows.spec.ts and .github/workflows/qa.yml, plus .vercelignore at ee4aa2e. Both main builds passed CI. [Latest run](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027884059) passed lint, types, 24 tests, build and 15 Chromium preview tests across five routes, including responsive and clean-launch checks.
+
+Vercel returned HTTP 403 for team and project access. No deployment was created. Next step is login with Hobby team access, then production deployment, live checks and the README demo link. See [handoff](.orchestration/HANDOFF.md) and [results](.orchestration/TEST_RESULTS.md).
 
 ## Prior QA release
 

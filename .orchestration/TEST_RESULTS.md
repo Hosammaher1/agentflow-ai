@@ -1,4 +1,14 @@
-# QA02 · 2026-12-17 · feat/agentflow-mvp
+# RELEASE01 · main
+
+- [Main ee4aa2e](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027884059) · npm ci, npm run lint, npm run typecheck, npm test, npm run build, npx playwright install --with-deps chromium and npm run test:e2e -- --reporter=list exited 0. 24 unit and integration tests passed and 15 Chromium preview cases passed in 51.3s. Live Vercel checks remain unverified.
+
+- Production target validation via `npm.cmd run test:e2e -- --list` accepted an AgentFlow HTTPS hostname (exit 0, 15 discovered) and rejected an unrelated origin (expected exit 1). These are configuration checks only.
+
+- [Merged main 10a88e7](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027347565) passed npm ci, lint, typecheck, unit and integration tests (24/24), build and Playwright (15/15 in 51.9s). All exited 0.
+- Local release checks for ee4aa2e · `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run test` (24 passed), `npm.cmd run build` and `npm.cmd run test:e2e -- --list` (15 discovered) each exited 0.
+- Vercel CLI 69.4.0 · whoami exited 0, teams ls exited 1, project listing exited 1. Team and project API requests returned HTTP 403. No live checks ran with this credential.
+
+## QA02 · 2026-12-17 · feat/agentflow-mvp
 
 | Environment | Command | Outcome |
 | --- | --- | --- |

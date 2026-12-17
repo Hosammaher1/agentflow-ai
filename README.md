@@ -49,7 +49,7 @@ React, strict TypeScript, Vite and Tailwind power the client. React Router handl
 
 ## Verification and deployment
 
-The [release audit](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50025602587) passed 24 unit and integration tests and 15 Chromium tests. [Browse 18 screenshots](docs/evidence).
+The [main branch production preview](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027884059) passed 24 unit and integration tests and 15 Chromium tests. [Browse 18 screenshots](docs/evidence).
 
 ```sh
 npm run lint
@@ -63,6 +63,6 @@ npm run preview -- --host 127.0.0.1
 
 Playwright starts the built preview automatically on port 4173. Keep that port free during testing. Each test uses isolated browser storage. The evidence test writes screenshots for first launch and all five routes to `docs/evidence` at 1440, 768 and 390 pixels. It checks overflow, focus, selected axe rules and unexpected network requests. The [Chromium workflow](.github/workflows/qa.yml) repeats the checks on a public Linux runner. See [verification notes](.orchestration/TEST_RESULTS.md) for results and limits.
 
-For Vercel, import the repository root using the Vite preset. Use npm ci, npm run build and dist. The included rewrite supports direct navigation. After publishing, refresh /playground/marketing, /approvals and /history and repeat both decision paths. No deployment has been made.
+The [Vercel configuration](vercel.json) uses the Vite preset, runs `npm run build` and serves `dist`. Its SPA rewrite supports direct navigation to all five routes. To repeat the browser suite after deployment, run **Chromium QA** on main with the public AgentFlow Vercel origin in `production_url`. Leave that field empty to test the local production preview.
 
 [Case study and demo script](docs/portfolio.md) · [Design notes](docs/design.md)

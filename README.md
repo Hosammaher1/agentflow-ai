@@ -1,5 +1,7 @@
 # AgentFlow AI
 
+**[Open the live demo](https://agentflow-ai-kappa.vercel.app)** · [Portfolio case study](docs/portfolio.md)
+
 A browser-based operations console for people supervising automated work. Follow a task from queue to result, inspect a proposed email, and decide whether execution should continue.
 
 ![Overview after one local research task](docs/evidence/overview-1440.png)
@@ -49,7 +51,7 @@ React, strict TypeScript, Vite and Tailwind power the client. React Router handl
 
 ## Verification and deployment
 
-The [main branch production preview](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027884059) passed 24 unit and integration tests and 15 Chromium tests. [Browse 18 screenshots](docs/evidence).
+The [production verification run](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50030441690) passed 24 unit and integration tests and 15 Chromium tests against the live Vercel demo. [Browse 18 screenshots](docs/evidence).
 
 ```sh
 npm run lint

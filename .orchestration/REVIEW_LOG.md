@@ -1,5 +1,9 @@
 # RELEASE01 · Production review
 
+Reviewed 18 production captures at 1440, 768 and 390 px. Twelve matched the earlier portfolio captures exactly. The six History and Playground views contain run timestamps. Empty activity, the first chart point, responsive records, approval decisions and the Demo mode label render as expected.
+
+Verified the default team was on Hobby and had no existing AgentFlow project. An explicit scope option attempted to update a read-only CLI configuration. The default scope was already correct. The dry run required a linked project, so deployment used explicit project creation. The production alias returned the app without a login or redirect. All three published JavaScript and CSS assets matched the local production build byte for byte.
+
 Confirmed the feature tip was a direct descendant of main and used a fast-forward without rewriting history. The Vercel configuration uses Vite, npm run build, dist and a catch-all index.html rewrite. The upload exclusion list covers local caches, orchestration files, credentials and reports. The optional Chromium target accepts AgentFlow Vercel HTTPS origins and retains same-origin network checks. No credentials are needed in CI.
 
 ## QA02 · Browser and release review

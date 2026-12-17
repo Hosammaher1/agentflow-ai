@@ -1,8 +1,8 @@
 # Release handoff
 
-RELEASE01 · [main](https://github.com/Hosammaher1/agentflow-ai/tree/main) now includes feat/agentflow-mvp and the live QA workflow. Vercel requires an account login with access to the Hobby team. In external PowerShell run `npx.cmd --yes vercel@latest login`. Never send a token. Confirm the CLI session can see the intended team and verify its plan before publishing. Check for an existing AgentFlow project before linking.
+RELEASE01 · [Live demo](https://agentflow-ai-kappa.vercel.app) deployed from [main](https://github.com/Hosammaher1/agentflow-ai/tree/main) at 5198545 to the AgentFlow AI project on Vercel Hobby. The release used the CLI. No automatic deployment on push was configured.
 
-After deployment verify the assigned public origin, then run `gh workflow run qa.yml --ref main -f production_url="$liveUrl"`. Inspect all five deep links and the screenshot artifact before adding the verified URL to README and the release records. The push-triggered suite uses the local preview.
+Repeat public checks with `gh workflow run qa.yml --ref main -f production_url=https://agentflow-ai-kappa.vercel.app`. The push-triggered suite uses the local preview. See [test results](TEST_RESULTS.md).
 
 ## Previous QA handoff
 

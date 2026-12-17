@@ -1,6 +1,11 @@
 # RELEASE01 · main
 
-- [Main ee4aa2e](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027884059) · npm ci, npm run lint, npm run typecheck, npm test, npm run build, npx playwright install --with-deps chromium and npm run test:e2e -- --reporter=list exited 0. 24 unit and integration tests passed and 15 Chromium preview cases passed in 51.3s. Live Vercel checks remain unverified.
+- New CLI login without the prior environment token · `vercel whoami`, `vercel teams ls`, `vercel project ls` and `vercel deploy --prod --project agentflow-ai --create-if-missing --yes` exited 0. Hobby deployment READY. The earlier explicit scope and dry run checks exited 1, resolved as described in the review log.
+- [Live production QA on 5198545](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50030441690) · npm ci, lint, typecheck, npm test, build and Chromium checks exited 0. 24/24 Vitest and 15/15 live Playwright cases passed, with the browser suite completing in 54.5 seconds. Unauthenticated requests to /, /agents, /playground/marketing, /playground/research, /approvals and /history returned HTTP 200.
+
+## Earlier preview checks
+
+- [Main ee4aa2e](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027884059) · npm ci, npm run lint, npm run typecheck, npm test, npm run build, npx playwright install --with-deps chromium and npm run test:e2e -- --reporter=list exited 0. 24 unit and integration tests passed and 15 Chromium preview cases passed in 51.3s.
 
 - Production target validation via `npm.cmd run test:e2e -- --list` accepted an AgentFlow HTTPS hostname (exit 0, 15 discovered) and rejected an unrelated origin (expected exit 1). These are configuration checks only.
 

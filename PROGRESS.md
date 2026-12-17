@@ -1,8 +1,12 @@
 # AgentFlow AI — persistent progress ledger
 
+RELEASE01 COMPLETED · 2026-12-17 · Codex deployed [AgentFlow AI](https://agentflow-ai-kappa.vercel.app) from main 5198545 using the new CLI login and verified Hobby plan. All five routes returned 200. [Production QA](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50030441690) passed lint, typecheck, build, 24 local logic and integration tests and 15 live Chromium tests. Reviewed all 18 captures at 1440, 768 and 390 px, including first launch. Updated README, release records and evidence. No pending release work.
+
+## Previous deployment attempt
+
 RELEASE01 BLOCKED · 2026-12-17 · Codex fast-forwarded [main](https://github.com/Hosammaher1/agentflow-ai/tree/main) to 10a88e7 and pushed it. Added optional public URL checks in playwright.config.ts, e2e/flows.spec.ts and .github/workflows/qa.yml, plus .vercelignore at ee4aa2e. Both main builds passed CI. [Latest run](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50027884059) passed lint, types, 24 tests, build and 15 Chromium preview tests across five routes, including responsive and clean-launch checks.
 
-Vercel returned HTTP 403 for team and project access. No deployment was created. Next step is login with Hobby team access, then production deployment, live checks and the README demo link. See [handoff](.orchestration/HANDOFF.md) and [results](.orchestration/TEST_RESULTS.md).
+The initial credential returned HTTP 403 for team and project access. The new CLI session resolved this. See [handoff](.orchestration/HANDOFF.md) and [results](.orchestration/TEST_RESULTS.md).
 
 ## Prior QA release
 

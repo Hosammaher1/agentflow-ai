@@ -28,9 +28,9 @@ test("E01 E05 reload, approve once and inspect history and metrics", async ({
   await expect(page.getByText(/Campaign email sent/)).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Overview" }).click();
-  await expect(page.getByRole("link", { name: /Total runs/ })).toContainText(
-    "1",
-  );
+  await expect(
+    page.getByRole("link", { name: /Total runs/ }).locator("strong"),
+  ).toHaveText("1");
 });
 test("E02 reject without execution", async ({ page }) => {
   await launch(page);
@@ -109,6 +109,17 @@ test("M01 M03 M04 portfolio evidence", async ({ page }) => {
       if (route === "playground") {
         await launch(page);
         await expect(page.getByText("team@example.com")).toBeVisible();
+        await expect(page.locator(".events time").first()).toHaveCSS(
+          "white-space",
+          "nowrap",
+        );
+      }
+      if (route === "history") {
+        const region = page.getByRole("region", { name: "Run records" });
+        await expect(region.getByRole("cell")).toHaveCount(5);
+        expect(
+          await region.evaluate((el) => el.scrollWidth <= el.clientWidth),
+        ).toBe(true);
       }
       if (route === "approvals") await page.goto("/approvals");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

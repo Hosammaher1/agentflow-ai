@@ -7,6 +7,9 @@ import { EmptyState } from "../components/EmptyState";
 import { Decision, Timeline } from "./Playground";
 export function Approvals() {
   const { data } = useDemo();
+  const marketing = data.agents.find(
+    (a) => a.enabled && a.kind === "marketing",
+  );
   return (
     <>
       <h1>Approvals</h1>
@@ -33,8 +36,14 @@ export function Approvals() {
             })}
             {!items.length &&
               (title === "Pending" ? (
-                <Link className="action" to="/playground/marketing">
-                  No pending requests · Open Marketing Playground
+                <Link
+                  className="action"
+                  to={marketing ? "/playground/" + marketing.id : "/agents"}
+                >
+                  No pending requests ·{" "}
+                  {marketing
+                    ? "Open " + marketing.name
+                    : "Enable a marketing agent"}
                 </Link>
               ) : (
                 <p>Decisions will appear here.</p>
@@ -50,7 +59,7 @@ export function History() {
   const [params, update] = useSearchParams();
   const [q, search] = useState(""),
     [agent, select] = useState("");
-  const status = params.get("status");
+  const status = statuses.find((s) => s === params.get("status"));
   function change(key: string, value: string) {
     const p = new URLSearchParams(params);
     if (value) p.set(key, value);
@@ -129,19 +138,21 @@ export function History() {
             <tbody>
               {shown.map((r) => (
                 <tr key={r.id}>
-                  <td>
+                  <td data-label="Task">
                     <button onClick={() => change("run", r.id)}>
                       {r.prompt}
                     </button>
                   </td>
-                  <td>{name(r.agentId)}</td>
-                  <td>
+                  <td data-label="Agent">{name(r.agentId)}</td>
+                  <td data-label="Status">
                     <span className={"badge " + r.status}>
                       {r.status.replace("_", " ")}
                     </span>
                   </td>
-                  <td>{new Date(r.createdAt).toLocaleString()}</td>
-                  <td>
+                  <td data-label="Started">
+                    {new Date(r.createdAt).toLocaleString()}
+                  </td>
+                  <td data-label="Duration">
                     {r.finishedAt
                       ? ((r.finishedAt - r.createdAt) / 1000).toFixed(1) + "s"
                       : "In progress"}

@@ -284,6 +284,8 @@ dt {
 .events time {
   font: 12px monospace;
   margin-left: auto;
+  flex: none;
+  white-space: nowrap;
 }
 .running:before,
 .queued:before {
@@ -319,4 +321,40 @@ td button {
 }
 tbody tr:hover {
   background: #222227;
+}
+@media (max-width: 1140px) {
+  table {
+    min-width: 0;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  tbody,
+  tbody tr {
+    display: block;
+  }
+  tbody tr + tr {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #34343b;
+  }
+  td {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 12px;
+    justify-items: start;
+    align-items: baseline;
+    padding: 5px 0;
+    max-width: none;
+    border: 0;
+  }
+  td::before {
+    content: attr(data-label);
+    color: #b1b1bb;
+  }
 }

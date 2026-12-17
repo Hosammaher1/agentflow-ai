@@ -33,7 +33,9 @@ export function Agents() {
     [error, warn] = useState("");
   const shown = agents.filter(
     (a) =>
-      (a.name + " " + a.description).toLowerCase().includes(q.toLowerCase()) &&
+      (a.name + " " + a.description)
+        .toLowerCase()
+        .includes(q.trim().toLowerCase()) &&
       (!filter || String(a.enabled) === filter),
   );
   return (

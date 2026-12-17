@@ -67,7 +67,7 @@ test("E06 cancel and advance beyond completion", async ({ page }) => {
   await page.goto("/history");
   await expect(page.getByRole("row").nth(1)).toContainText("cancelled");
 });
-test("M01 M03 M04 portfolio evidence", async ({ page }) => {
+test("M01 M03 M04 portfolio evidence", async ({ page, baseURL }) => {
   test.setTimeout(120000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -75,7 +75,8 @@ test("M01 M03 M04 portfolio evidence", async ({ page }) => {
     if (msg.type() === "error") errors.push(msg.text());
   });
   page.on("request", (r) => {
-    if (!r.url().startsWith("http://127.0.0.1:4173/")) errors.push(r.url());
+    if (new URL(r.url()).origin !== new URL(baseURL!).origin)
+      errors.push(r.url());
   });
   for (const width of [1440, 768, 390]) {
     await page.setViewportSize({ width, height: 960 });
@@ -86,6 +87,12 @@ test("M01 M03 M04 portfolio evidence", async ({ page }) => {
       page.getByText("No activity in the last 7 days"),
     ).toBeVisible();
     await expect(page.getByText("No recent runs yet")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await expect(
+      page.getByRole("link", { name: /Total runs/ }).locator("strong"),
+    ).toHaveText("0");
     await page.screenshot({
       path: "docs/evidence/first-launch-" + width + ".png",
       fullPage: true,

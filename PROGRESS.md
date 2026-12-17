@@ -1,5 +1,9 @@
 # AgentFlow AI — persistent progress ledger
 
+RELEASE01 IN_PROGRESS · Codex fast-forwarded main to 10a88e7 and pushed it. Checking main CI and Vercel Hobby access before deployment. The existing Vite configuration builds dist and rewrites SPA routes to index.html.
+
+## Prior QA release
+
 QA02 and R01 COMPLETED · 2026-12-17 · [feat/agentflow-mvp](https://github.com/Hosammaher1/agentflow-ai/tree/feat/agentflow-mvp) · tested implementation 1201813. Main remains on the earlier release.
 
 Codex reviewed and integrated Antigravity drafts. Changes cover the session migration, simulation fixtures, route components, shell, CSS, unit and browser tests, CI and portfolio evidence. Fresh storage has three agents and zero runs or approvals. Tests used isolated contexts. No operator data was cleared.

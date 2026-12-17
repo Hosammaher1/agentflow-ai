@@ -31,6 +31,7 @@ test("Clean workspace, forms, toggles, filters and confirmed reset", async ({
   await audit(page);
   await link(page, "Choose an agent").click();
   await button(page, "Create agent").click();
+  await audit(page);
   await button(page, "Save agent").click();
   await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
   await page.getByLabel("Name", { exact: true }).fill("   ");
@@ -183,6 +184,7 @@ test("Mobile drawer, disabled agents, empty actions and unknown route", async ({
   await menu.focus();
   await page.keyboard.press("Enter");
   await expect(button(page, "Close")).toBeFocused();
+  await audit(page);
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
   await menu.click();
@@ -253,4 +255,46 @@ test("Keyboard focus, reduced motion, chart loading and exact local metrics", as
   ).toHaveText("50%");
   await page.getByRole("link", { name: /Total runs/ }).click();
   await expect(page.getByRole("row")).toHaveCount(3);
+});
+
+test("Approve in History and filter the same run across states", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/playground/marketing");
+  await submit(page, "Review " + "a".repeat(993));
+  await expect(button(page, "Approve")).toBeVisible();
+  await page.goto("/history");
+  const status = page.getByLabel("Run status");
+  for (const value of [
+    "queued",
+    "running",
+    "cancelled",
+    "failed",
+    "rejected",
+    "completed",
+  ]) {
+    await status.selectOption(value);
+    await expect(page.getByText(/No matching runs/)).toBeVisible();
+  }
+  await status.selectOption("awaiting_approval");
+  await page.getByLabel("Filter agent").selectOption("marketing");
+  const table = page.getByRole("region", { name: "Run records" });
+  expect(await table.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+  await table.getByRole("button").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+  await audit(page);
+  await button(page, "Approve").click();
+  await expect(page.getByRole("status")).toHaveText("completed");
+  await expect(dialog.getByText("Mail · Delivery simulated")).toHaveCount(1);
+  await button(page, "Close").click();
+  await expect(page.getByText(/No matching runs/)).toBeVisible();
+  await status.selectOption("completed");
+  await expect(table.getByRole("row")).toHaveCount(2);
 });

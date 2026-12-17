@@ -1,6 +1,12 @@
 # AgentFlow AI — persistent progress ledger
 
-Status — COMPLETED for public GitHub release. [Hosammaher1/agentflow-ai](https://github.com/Hosammaher1/agentflow-ai) · default branch main.
+QA02 and R01 COMPLETED · 2026-12-17 · [feat/agentflow-mvp](https://github.com/Hosammaher1/agentflow-ai/tree/feat/agentflow-mvp) · tested implementation 1201813. Main remains on the earlier release.
+
+Codex reviewed and integrated Antigravity drafts. Changes cover the session migration, simulation fixtures, route components, shell, CSS, unit and browser tests, CI and portfolio evidence. Fresh storage has three agents and zero runs or approvals. Tests used isolated contexts. No operator data was cleared.
+
+Lint, typecheck, 24 unit and integration tests and build passed locally and on Linux. [Chromium passed 15/15 in 51.4s](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50025602587). Windows browser launch remains restricted. See [commands and exit codes](.orchestration/TEST_RESULTS.md), [review](.orchestration/REVIEW_LOG.md) and [18 captures](docs/evidence). No remaining QA blocker. Merge and live deployment are outside this release.
+
+## Historical checkpoints
 
 Application 81f004a and portfolio d09e6cc. All 17 local tests and 9 external Chromium tests passed. Vercel configuration included. No live deployment.
 

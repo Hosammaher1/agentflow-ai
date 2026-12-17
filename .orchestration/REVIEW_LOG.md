@@ -1,4 +1,22 @@
-# R01 research review
+# QA02 · Browser and release review
+
+Final 1201813 · All 15 Chromium cases passed. Reviewed the last seven changed screenshots and confirmed the remaining eleven matched the reviewed files byte for byte. Verified all 18 portfolio PNG hashes against the CI artifact. The additional 390px case exercised a 1,000-character task, each status option, approval from History and a single delivery event. Axe also scanned create, navigation and run details dialogs. No blocking defects found. Tracked paths and common secret patterns checked. Browser state, logs and reports remain outside Git.
+
+- P1 · Forty-two sample runs obscured local activity. Default and reset snapshots now contain three starter agents and no activity. Migration targets only numbered sample IDs and their approvals. The old generator is test-only.
+- P1 · Disabled agents could be offered as launch targets. Overview selects an enabled agent or links to agent management. Empty Approvals selects an enabled marketing agent by name or offers setup. Busy agents explain why disabling is unavailable.
+- P2 · Agent activity hid custom agents. The list now includes them and uses singular counts. Padded searches and invalid History status links no longer hide valid records. Playground retains the current agent and identifies its active navigation link.
+- P2 · Reviewed six screenshots per size at 1440, 768 and 390 px from [the first run](https://github.com/Hosammaher1/agentflow-ai/actions/runs/49934883160). Mobile time wrapped mid-second and History required sideways scrolling. Keep timestamps together and reflow rows under visible field labels. Preserve native headers for assistive technology.
+- Test defects · The filled textarea changed label matching. Target its accessible textbox role. Wait for cancellation in Playground and for the Approvals heading before checking the decision. Keep the separate run and decision assertions.
+
+### Retest on 54ecc8b
+
+Inspected all 18 captures. The empty view explains how activity appears. After one task the chart and recent row agree with the counts. Desktop shows three agent cards, tablet two per row and mobile one. All five fields fit within narrow History records, including the duration. Times remain intact even when adjacent tool text wraps. Pending actions show the recipient and full body above labeled buttons. Chips include text and labels remain legible against the dark surface.
+
+Chromium exercised the five routes, drawer, forms, dialogs, keyboard focus, simulated failure, retry, cancellation, approvals, corrupt storage, reset, all four research categories and the loading fallback. The chart tooltip showed two starts and the success metric showed 50% after one completion and one cancellation. The evidence flow checked console and page errors, outbound traffic, page width and selected axe rules. No screen reader, physical device or exhaustive WCAG conformance assessment was performed.
+
+GitHub reported a Node 20 action deprecation. Pinned three reviewed action revisions using the Node 24 runtime. Tailwind now scans the application source only so documentation changes cannot change the generated stylesheet.
+
+## Earlier R01 research review
 
 Reviewed Antigravity's pure response selector. Narrowed broad comparison and plan keywords, retained the onboarding example, and replaced software-specific defaults with labeled synthetic findings. Added mixed-intent, same-category, repeatability, persistence and Playground-to-History regressions. No network clients or extra dependencies.
 

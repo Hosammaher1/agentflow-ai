@@ -2,7 +2,9 @@
 
 A browser-based operations console for people supervising automated work. Follow a task from queue to result, inspect a proposed email, and decide whether execution should continue.
 
-![AgentFlow Overview with a seven-day activity chart and recent runs](docs/evidence/overview-1440.png)
+![Overview after one local research task](docs/evidence/overview-1440.png)
+
+A [new workspace](docs/evidence/first-launch-1440.png) has three ready-to-use agents and zero runs or decisions. The first task creates the first point in the seven-day chart. Your browser keeps its own history.
 
 ## What can an operator do?
 
@@ -12,9 +14,9 @@ A browser-based operations console for people supervising automated work. Follow
 
 ![Marketing Playground paused for approval with the recipient, subject and body visible](docs/evidence/playground-1440.png)
 
-[Approval queue](docs/evidence/approvals-1440.png) · [Mobile Playground](docs/evidence/playground-390.png) · [All 15 screenshots](docs/evidence) · [Case study](docs/portfolio.md)
+[Approval queue](docs/evidence/approvals-1440.png) · [Mobile Playground](docs/evidence/playground-390.png) · [All screenshots](docs/evidence) · [Case study](docs/portfolio.md)
 
-**Demo mode** uses deterministic fixtures. No model, authentication, API, backend or email service is connected. Prompts and agent edits are stored in localStorage on this browser. Use sample data and one tab. Reset demo restores the original agents and run history.
+**Demo mode** uses deterministic fixtures. No model, authentication, API, backend or email service is connected. Use fictional prompts and one tab. The app stores prompts, results and agent edits in localStorage. **Reset demo** asks for confirmation, then clears all runs, decisions and custom agents and restores the three defaults. Upgrading automatically removes legacy numbered sample runs and their approvals while keeping operator-created work.
 
 ## Run locally
 
@@ -41,11 +43,13 @@ Research uses English keyword rules and repeatable mock data. Pricing takes prio
 React, strict TypeScript, Vite and Tailwind power the client. React Router handles navigation. Lucide icons accompany text labels. Native dialogs provide modal semantics. Recharts loads separately on Overview.
 
 - `src/domain` defines Zod schemas, permitted transitions and KPI selectors. Success divides completed runs by all terminal runs. Activity groups starts by local day.
-- `src/store` owns the Zustand session, agent edits and versioned hydration. Invalid snapshots restore fixtures with a notice.
-- `src/simulation` supplies sample records, a clock and cancellable scheduler. Each agent has at most one active run. Decisions are keyed to the run.
+- `src/store` owns the Zustand session, agent edits and versioned hydration. Invalid snapshots restore the clean workspace with a notice.
+- `src/simulation` supplies demo responses, a clock and cancellable scheduler. Each agent has at most one active run. Decisions are keyed to the run. Historical sample records live only in `src/test`.
 - `src/features` shares timeline and approval views across five routes.
 
 ## Verification and deployment
+
+The [release audit](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50025602587) passed 24 unit and integration tests and 15 Chromium tests. [Browse 18 screenshots](docs/evidence).
 
 ```sh
 npm run lint
@@ -57,7 +61,7 @@ npm run test:e2e
 npm run preview -- --host 127.0.0.1
 ```
 
-Playwright starts the built preview automatically. Close any existing server on port 4173 first. The evidence test captures all five routes under `docs/evidence` and checks selected axe rules. The release passed 17 unit and integration tests and 9 Chromium tests. See [verification notes](.orchestration/TEST_RESULTS.md) for scope.
+Playwright starts the built preview automatically on port 4173. Keep that port free during testing. Each test uses isolated browser storage. The evidence test writes screenshots for first launch and all five routes to `docs/evidence` at 1440, 768 and 390 pixels. It checks overflow, focus, selected axe rules and unexpected network requests. The [Chromium workflow](.github/workflows/qa.yml) repeats the checks on a public Linux runner. See [verification notes](.orchestration/TEST_RESULTS.md) for results and limits.
 
 For Vercel, import the repository root using the Vite preset. Use npm ci, npm run build and dist. The included rewrite supports direct navigation. After publishing, refresh /playground/marketing, /approvals and /history and repeat both decision paths. No deployment has been made.
 

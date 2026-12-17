@@ -1,4 +1,27 @@
-# R01 research update · 2026-12-17
+# QA02 · 2026-12-17 · feat/agentflow-mvp
+
+| Environment | Command | Outcome |
+| --- | --- | --- |
+| [Linux 1201813](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50025602587) | `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npx playwright install --with-deps chromium` | Each exited 0, 24 tests passed |
+| Same runner, production preview | `npm run test:e2e -- --reporter=list` | Exit 0, 15 passed in 51.4s, 0 failed, 0 skipped |
+| Windows workspace | `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` | Each exited 0 |
+| Windows workspace | `npm.cmd run test` | Exit 0, 24 passed in 4 files |
+| Windows workspace | `npm.cmd run test:e2e -- --list` | Exit 0, 15 cases at 1201813 |
+| Windows workspace | Node Vite preview API on 127.0.0.1 port 4193 | Exit 0, all five routes and an unknown route returned HTTP 200 and the production asset reference |
+| [Linux 54ecc8b](https://github.com/Hosammaher1/agentflow-ai/actions/runs/50024763961) | `npm run test:e2e -- --reporter=list` | Exit 0, 14 passed in 51.6s. All 18 screenshots reviewed |
+| Windows sandbox | `npm.cmd run test:e2e -- --output=test-results/qa02` | Exit 1, spawn EPERM before browser execution |
+| [Linux candidate aa33033](https://github.com/Hosammaher1/agentflow-ai/actions/runs/49934883160) | `npm run test:e2e -- --reporter=list` | Exit 1, 10 passed and 2 failed in 51.8s. See [review](REVIEW_LOG.md) for both fixes |
+
+For an independent Windows run outside the restricted environment, keep port 4173 free and run these commands from the repository root.
+
+```powershell
+npm.cmd ci
+npx.cmd playwright install chromium
+npm.cmd run build
+npm.cmd run test:e2e
+```
+
+## Earlier R01 research update · 2026-12-17
 
 npm.cmd run lint, typecheck, test (23/23 across 4 files) and build exited 0. Vite returned HTTP 200 for the new research module. The sandbox Playwright command exited 1 before executing tests (spawn EPERM). Browser verification of R01 remains pending.
 
